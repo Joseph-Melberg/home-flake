@@ -2,9 +2,12 @@
   lib,
   config,
   pkgs,
+  nixvim,
   ...
 }:
 {
+  imports = [ ./vim/vim.nix ];
+
   home.username = "jbmelberg";
   home.homeDirectory = "/home/jbmelberg";
   home.stateVersion = "26.05";
@@ -14,7 +17,7 @@
     settings.user = {
       name = "Joseph Melberg";
       email = "josephbmelbergthird@outlook.com";
-    };
+   };
   };
 
   wayland.windowManager.sway = {
@@ -50,8 +53,55 @@
           "XF86AudioLowerVolume" = "exec pactl set-sink-volume @DEFAULT_SINK@ -1%";
           "XF86AudioMute" = "exec pactl set-sink-mute @DEFAULT_SINK@ toggle";
           "${modifier}+l" = "exec swaylock & systemctl hibernate";
+
+          # Screenshot
+          # Takes a manual screenshot that shows options after selection.
+          "Print" = "exec flameshot gui";
         };
     };
   };
+  services.flameshot = {
+  enable = true;
+  settings = {
+    General = {
+        
+
+      # More settings may be found on the Flameshot Github
+
+      # Save Path
+      savePath = "/home/jbmelberg/Pictures";
+      # Tray
+      disabledTrayIcon = true;
+
+      # Greeting message   
+      showStartupLaunchMessage = false;
+      # Default file extension for screenshots (.png by default)
+      saveAsFileExtension = ".png";
+      # Desktop notifications
+      showDesktopNotification = true;
+      # Notification for cancelled screenshot
+      showAbortNotification = false;
+      # Whether to show the info panel in the center in GUI mode
+      showHelp = true;
+      # Whether to show the left side button in GUI mode
+      showSidePanelButton = true;
+      # Whether to enable legacy (pre-xdg-desktop-portal) screenshotting on X11
+      useX11LegacyScreenshot = true;
+      # Whether to skip display selection prompt (X11-only)
+      captureActiveMonitor = true;
+
+
+      # Color Customization
+      uiColor = "#740096";
+      contrastUiColor = "#270032";
+      drawColor = "#ff0000";
+
+      # For Wayland (Install Grim seperately)
+      useGrimAdapter = true;
+      # Stops warnings for using Grim
+      disabledGrimWarning = true;
+    };
+  };
+};
 
 }

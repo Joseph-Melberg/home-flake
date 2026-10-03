@@ -1,9 +1,9 @@
-{ config, pkgs, ... }:
+{flake, inputs, lib, self , config, pkgs, nixvim, ... }:
 {
   imports = [
     ./hardware-configuration.nix
     ./nices.nix
-    ./vim/vim.nix
+#    ./vim/vim.nix
     ./sway.nix
     ./misc.nix
   ];
@@ -67,12 +67,30 @@
     extraGroups = [
       "networkmanager"
       "wheel"
+      "dialout"
       "video"
     ];
     packages = with pkgs; [
       #  thunderbird
+      roslyn-ls 
+      thunar
+      bun
+      protobuf
+      btop
+      kanshi
+      wdisplays
+      openvpn
+      openldap
+      grim
+      dotnet-sdk_10
+      nixd
+      pavucontrol
       nixfmt
+      dig
+      networkmanagerapplet
+      tmux
       kitty
+      ed
       discord-ptb
     ];
   };
@@ -85,6 +103,13 @@
   programs.git.enable = true;
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
+
+  programs.nix-ld = {
+    enable = false;
+    libraries = with pkgs; [
+      protoc
+    ];
+  };
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
@@ -105,6 +130,8 @@
 
   # Enable the OpenSSH daemon.
   services.openssh.enable = true;
+
+  programs.steam.enable = true;
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
@@ -135,4 +162,10 @@
   #
   # For more information, see `man configuration.nix` or https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion .
   system.stateVersion = "26.05"; # Did you read the comment?
+  environment.etc."current-flake".source = flake;
+  system.activationScripts.ldso = lib.stringAfter [ "usrbinenv" ] ''
+            mkdir -m 0755 -p /lib64
+            ln -sfn ${pkgs.glibc.out}/lib64/ld-linux-x86-64.so.2 /lib64/ld-linux-x86-64.so.2.tmp
+            mv -f /lib64/ld-linux-x86-64.so.2.tmp /lib64/ld-linux-x86-64.so.2 # atomically replace
+          '';
 }
