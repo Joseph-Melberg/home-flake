@@ -1,7 +1,7 @@
 {flake, inputs, lib, self , config, pkgs, nixvim, ... }:
 {
   imports = [
-    ./hardware-configuration.nix
+#    ./hardware-configuration.nix
     ./nices.nix
 #    ./vim/vim.nix
     ./sway.nix
@@ -10,7 +10,6 @@
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
-  networking.hostName = "lappy"; # Define your hostname.
   networking.networkmanager.enable = true;
   nix.settings.experimental-features = [
     "nix-command"

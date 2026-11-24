@@ -40,5 +40,24 @@
           }
         ];
       };
+      nixosConfigurations.gaming = nixpkgs.lib.nixosSystem {
+        modules = [
+          { config._module.args = { flake = self; };}
+          ./configuration.nix
+	  ./gaming/hardware-configuration.nix
+	  ./gaming/specifics.nix
+          home-manager.nixosModules.home-manager
+          {
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
+            home-manager.users.jbmelberg = import ./home.nix;
+	          home-manager.sharedModules = 
+            [
+              nixvim.homeModules.nixvim 
+            ];
+          }
+	  
+        ];
+      };
     };
 }
