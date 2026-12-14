@@ -67,21 +67,27 @@
     extraGroups = [
       "networkmanager"
       "wheel"
+      "docker"
       "dialout"
       "video"
     ];
     packages = with pkgs; [
       #  thunderbird
       roslyn-ls 
+      openscad
+      google-chrome
       thunar
       bun
+      glibc
       protobuf
       btop
       kanshi
+      kicad
       wdisplays
       openvpn
       openldap
       grim
+      slurp
       dotnet-sdk_10
       nixd
       pavucontrol
@@ -91,10 +97,19 @@
       tmux
       kitty
       ed
+      unzip
+      nmap
+      caligula
+      mpv
       discord-ptb
     ];
   };
   #programs.brightnessctl.enable = true;
+  environment.defaultPackages = with pkgs; [
+      dotnet-sdk_10
+      perf
+      perl
+      ];
   environment.systemPackages = [ pkgs.pulseaudio pkgs.brightnessctl ];
 
   security.polkit.enable = true;
@@ -163,9 +178,17 @@
   # For more information, see `man configuration.nix` or https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion .
   system.stateVersion = "26.05"; # Did you read the comment?
   environment.etc."current-flake".source = flake;
-  system.activationScripts.ldso = lib.stringAfter [ "usrbinenv" ] ''
-            mkdir -m 0755 -p /lib64
-            ln -sfn ${pkgs.glibc.out}/lib64/ld-linux-x86-64.so.2 /lib64/ld-linux-x86-64.so.2.tmp
-            mv -f /lib64/ld-linux-x86-64.so.2.tmp /lib64/ld-linux-x86-64.so.2 # atomically replace
-          '';
+  #system.activationScripts.ldso = lib.stringAfter [ "usrbinenv" ] ''
+  #          mkdir -m 0755 -p /lib64
+  #          ln -sfn ${pkgs.glibc.out}/lib64/ld-linux-x86-64.so.2 /lib64/ld-linux-x86-64.so.2.tmp
+  #          mv -f /lib64/ld-linux-x86-64.so.2.tmp /lib64/ld-linux-x86-64.so.2 # atomically replace
+  #        '';
+  systemd.tmpfiles.rules = [
+    "L+ /lib64/ld-linux-x86-64.so.2 - - - - ${pkgs.glibc}/lib64/ld-linux-x86-64.so.2"
+  ];
+
+
+  virtualisation.docker = {
+  enable = true;
+  };
 }

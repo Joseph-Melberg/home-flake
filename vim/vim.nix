@@ -93,6 +93,7 @@ in
         enable = true;
         servers = {
           ts_ls.enable = true;
+          clangd.enable = true;
           buf_ls.enable = true;
           roslyn_ls = {
             enable = true;

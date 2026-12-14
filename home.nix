@@ -56,6 +56,8 @@
 
           # Screenshot
           # Takes a manual screenshot that shows options after selection.
+          "${modifier}+Shift+s" = "exec selection=$(slurp) && grim -g \"$selection\" - | tee ~/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png | wl-copy";
+
           "Print" = "exec flameshot gui";
         };
     };
